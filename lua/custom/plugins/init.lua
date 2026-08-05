@@ -248,6 +248,37 @@ return {
       }
     end,
   },
+  {
+    -- Renders a mermaid block into a picture. markview labels such a block but
+    -- draws nothing, so a plan or document that explains itself with a diagram
+    -- otherwise has to be read as source.
+    '3rd/diagram.nvim',
+    dependencies = { '3rd/image.nvim' },
+    ft = { 'markdown', 'norg' },
+    opts = {
+      -- Drawn on request rather than as you type. Inline pictures are placed over
+      -- the code block they came from, which is the same screen space markview
+      -- conceals and re-draws, so the two fight over it; a picture in its own tab
+      -- does not.
+      events = {
+        render_buffer = {},
+        clear_buffer = { 'BufLeave' },
+      },
+      renderer_options = {
+        mermaid = { background = 'transparent', theme = 'dark', scale = 2 },
+      },
+    },
+    keys = {
+      {
+        '<leader>md',
+        function()
+          require('diagram').show_diagram_hover()
+        end,
+        ft = { 'markdown', 'norg' },
+        desc = '[M]ermaid [d]iagram under the cursor',
+      },
+    },
+  },
   -- {
   --   'ravitemer/mcphub.nvim',
   --   enabled = false,
@@ -369,6 +400,19 @@ return {
     -- Upstream self-lazy-loads; wrapping it in lazy.nvim's loader delays previews.
     lazy = false,
     opts = {
+      preview = {
+        -- Reveal the raw markdown under the cursor so the cursor stays visible
+        -- and navigable. Fitted tables are drawn as virtual lines over source
+        -- lines concealed to zero height, which hides the cursor otherwise.
+        hybrid_modes = { 'n', 'no' },
+      },
+      -- Leave frontmatter as plain `--- key: value ---` text: no property icons
+      -- from the YAML module, no code-block frame from the markdown module.
+      yaml = { enable = false },
+      markdown = {
+        metadata_minus = { enable = false },
+        metadata_plus = { enable = false },
+      },
       renderers = {
         markdown_table = function(buffer, item)
           require('markview-smart-tables').render(buffer, item)
