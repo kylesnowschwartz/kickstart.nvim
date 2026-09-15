@@ -331,11 +331,23 @@ return {
     config = true,
   },
   {
+    -- Belafonte Day/Night; pinned because the plugin is new and untagged
+    'tuanemuy/belafonte.nvim',
+    commit = '3131a4869ce34095f9f912a76211edaccc2e292e',
+    priority = 1000,
+    config = function()
+      require('belafonte').setup {
+        variant = 'light',
+      }
+    end,
+  },
+  {
     'zaldih/themery.nvim',
     lazy = false,
     config = function()
       require('themery').setup {
         themes = {
+          'belafonte',
           'bleu',
           'catppuccin-latte',
           'dawnfox',
@@ -400,12 +412,8 @@ return {
     -- Upstream self-lazy-loads; wrapping it in lazy.nvim's loader delays previews.
     lazy = false,
     opts = {
-      preview = {
-        -- Reveal the raw markdown under the cursor so the cursor stays visible
-        -- and navigable. Fitted tables are drawn as virtual lines over source
-        -- lines concealed to zero height, which hides the cursor otherwise.
-        hybrid_modes = { 'n', 'no' },
-      },
+      -- Rendered in normal mode, raw source in insert mode (upstream default:
+      -- `preview.modes` is n/no/c with no hybrid modes).
       -- Leave frontmatter as plain `--- key: value ---` text: no property icons
       -- from the YAML module, no code-block frame from the markdown module.
       yaml = { enable = false },

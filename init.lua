@@ -90,16 +90,17 @@ vim.opt.foldnestmax = 10 -- Maximum 10 nested fold levels (prevents performance 
 vim.opt.foldtext = '' -- Use default fold display with syntax highlighting
 
 -- Experimental UI ============================================================
--- Provides an experimental commandline and message UI
-require('vim._extui').enable {
+-- Provides an experimental commandline and message UI (:help ui2)
+require('vim._core.ui2').enable {
   enable = true, -- Whether to enable or disable the UI.
   msg = { -- Options related to the message module.
-    ---@type 'cmd'|'msg' Where to place regular messages, either in the
-    ---cmdline or in a separate ephemeral message window.
-    target = 'msg',
-    timeout = 4000, -- Time a message is visible in the message window.
+    ---@type string|table<string, 'cmd'|'msg'|'pager'> Where to place regular
+    ---messages, either in the cmdline or in a separate ephemeral message window.
+    targets = 'msg',
   },
 }
+-- Time a message stays visible in the message window.
+vim.opt.messagesopt:append 'timeout:4000'
 
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
