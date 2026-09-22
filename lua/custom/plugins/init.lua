@@ -222,11 +222,17 @@ return {
       require('image').setup {
         -- Kitty graphics protocol - native support in Ghostty, best performance
         backend = 'kitty',
+        -- Placeholder mode sends the pixels once and marks their position with
+        -- ordinary text cells, which is the only Kitty mode that draws through tmux.
+        kitty_method = 'unicode-placeholders',
         -- magick_cli uses ImageMagick CLI tools (convert, identify) instead of the Lua rock
         -- This avoids the luarocks.nvim dependency which has broken shebangs on Apple Silicon
         processor = 'magick_cli',
 
         -- Optimized for direct image viewing
+        -- Cell sizes arrive in Retina device pixels, so 1.0 draws an image at half
+        -- its point size; 2.0 gives one image pixel per screen point.
+        scale_factor = 2.0,
         max_width_window_percentage = nil, -- Allow full width
         max_height_window_percentage = 80, -- Increased from 50% for better viewing
 
