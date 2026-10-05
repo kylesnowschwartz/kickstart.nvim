@@ -53,6 +53,7 @@
   "todo-comments.nvim": { "branch": "main", "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
   "vim-rails": { "branch": "master", "commit": "b0a5c76f86ea214ade36ab0b811e730c3f0add67" },
   "vim-test": { "branch": "master", "commit": "f688a3e084779aaaed01ddeba48a0a2164b228ef" },
+  "vivify.vim": { "branch": "main", "commit": "cd4e0b8ebfd8c824ba98736790e33b0d1f820bbc" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
   "wiremux.nvim": { "branch": "main", "commit": "3cb530f2ddaf7f15afaab84445162a623781d6f4" }
 }

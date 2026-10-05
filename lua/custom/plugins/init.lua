@@ -259,6 +259,7 @@ return {
     -- draws nothing, so a plan or document that explains itself with a diagram
     -- otherwise has to be read as source.
     '3rd/diagram.nvim',
+    enabled = false,
     dependencies = { '3rd/image.nvim' },
     ft = { 'markdown', 'norg' },
     opts = {
@@ -414,7 +415,18 @@ return {
     opts = {},
   },
   {
+    -- Previews markdown in the browser and follows the cursor, so the buffer
+    -- stays plain text and moves line by line. Needs the `viv` binary
+    -- (brew install jannis-baum/tap/vivify).
+    'jannis-baum/vivify.vim',
+    ft = 'markdown',
+    keys = {
+      { '<leader>mp', '<cmd>Vivify<cr>', ft = 'markdown', desc = '[M]arkdown [p]review in Vivify' },
+    },
+  },
+  {
     'OXY2DEV/markview.nvim',
+    enabled = false,
     -- Upstream self-lazy-loads; wrapping it in lazy.nvim's loader delays previews.
     lazy = false,
     opts = {
@@ -436,6 +448,7 @@ return {
   },
   {
     'gunasekar/markview-smart-tables.nvim',
+    enabled = false,
     dependencies = { 'OXY2DEV/markview.nvim' },
     opts = {
       wrap_width = 0.9, -- fraction of window width (>1 means absolute columns)
