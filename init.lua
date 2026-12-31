@@ -375,7 +375,7 @@ require('lazy').setup({
 
   require 'kickstart.plugins.indent_line',
   require 'kickstart.plugins.autopairs',
-  require 'kickstart.plugins.neo-tree',
+  -- require 'kickstart.plugins.neo-tree', -- replaced by lua/custom/plugins/sidetree.lua
   require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
   { import = 'custom.plugins' },
 
