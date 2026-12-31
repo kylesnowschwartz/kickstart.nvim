@@ -165,7 +165,7 @@ Auto-session is configured with:
 ### File Management
 
 - **Yazi**: Modern file manager with image preview support
-- **Neo-tree**: Traditional file tree explorer (kickstart plugin)
+- **Sidetree**: File tree sidebar (`\`) with a ranked jump filter (`/` in the tree); own plugin, `kylesnowschwartz/sidetree.nvim`, configured in `lua/custom/plugins/sidetree.lua`
 - **Image.nvim**: Direct image viewing in Neovim with ueberzug backend
 
 ### Search and Replace
@@ -190,10 +190,12 @@ Auto-session is configured with:
 - Keybindings under `<leader>y` prefix
 - Integration with Neovim's buffer system
 
-### Neo-tree (Kickstart)
+### Sidetree
 
-- Traditional sidebar file explorer
-- Available as fallback option
+- Sidebar file tree; replaced neo-tree, whose spec in `lua/kickstart/plugins/neo-tree.lua` is no longer loaded
+- Loaded from GitHub by lazy.nvim, not from the development checkout at `~/Code/my-projects/sidetree.nvim`: push changes there, then run `:Lazy update sidetree.nvim`
+- Its index program is compiled on install with the Blood compiler (`~/.blood/bin/blood`); `:checkhealth sidetree` reports whether it was found
+- Custom keys (`y` copy path, `<Tab>` open and stay, `<CR>` play audio files, `\` close) live in `lua/custom/plugins/sidetree.lua`
 
 ## Customization Points
 
