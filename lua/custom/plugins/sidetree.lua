@@ -1,5 +1,5 @@
 -- sidetree: file tree sidebar with a ranked jump filter (press / in the tree).
--- Local plugin; its index program is built from index/ with the Blood compiler
+-- Its index program is built from index/ with the Blood compiler, which must be installed
 -- (see :checkhealth sidetree). Replaces neo-tree.
 local audio_extensions = { wav = true, mp3 = true, m4a = true, aac = true, ogg = true, flac = true }
 
@@ -17,7 +17,10 @@ local function play_audio(node)
 end
 
 return {
-  dir = '~/Code/my-projects/sidetree.nvim',
+  'kylesnowschwartz/sidetree.nvim',
+  build = function(plugin)
+    require('sidetree.build').run(plugin.dir)
+  end,
   dependencies = { 'nvim-tree/nvim-web-devicons' },
   cmd = 'Sidetree',
   keys = {
