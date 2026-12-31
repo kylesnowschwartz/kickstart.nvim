@@ -334,10 +334,6 @@ return {
     end,
   },
   {
-    dir = '/Users/kyle/Code/my-projects/rustless/nvim',
-    config = true,
-  },
-  {
     -- Belafonte Day/Night; pinned because the plugin is new and untagged
     'tuanemuy/belafonte.nvim',
     commit = '3131a4869ce34095f9f912a76211edaccc2e292e',
